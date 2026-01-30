@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>裏金議員リスト | 選挙判断ツール 2026</title>
+  <meta name="description" content="政治資金パーティー問題に関わった議員一覧。裏金額、派閥、選挙区、2024年・2026年の選挙結果で検索できます。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="header">
+    <div class="header__inner">
+      <h1 class="header__title">選挙判断ツール 2026</h1>
+      <nav class="header__nav">
+        <a href="index.html" class="header__link">検索</a>
+        <a href="uragane.html" class="header__link header__link--active">裏金</a>
+        <a href="policy.html" class="header__link">政策</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- メイン -->
+  <main class="main">
+
+    <h2 class="page-title">裏金議員リスト</h2>
+    <p class="page-subtitle">政治資金パーティー問題に関わった議員一覧（報道に基づく）</p>
+
+    <!-- サマリー -->
+    <div class="countdown" style="margin-bottom: var(--space-xl);">
+      <div class="countdown__label">2026年衆院選で公認された裏金議員</div>
+      <div class="countdown__days">43人</div>
+      <div class="countdown__text">
+        小選挙区38人 / 比例単独5人<br>
+        ※2024年は34人（比例重複なし）、今回は比例復活が可能に
+      </div>
+    </div>
+
+    <!-- フィルター -->
+    <section class="filters">
+      <div class="filters__row">
+        <div class="filters__group">
+          <label class="filters__label">派閥</label>
+          <select class="filters__select" id="filter-faction">
+            <option value="">すべて</option>
+            <option value="旧安倍派">旧安倍派</option>
+            <option value="旧二階派">旧二階派</option>
+            <option value="その他">その他</option>
+          </select>
+        </div>
+        <div class="filters__group">
+          <label class="filters__label">2024年結果</label>
+          <select class="filters__select" id="filter-status2024">
+            <option value="">すべて</option>
+            <option value="当選">当選</option>
+            <option value="落選">落選</option>
+          </select>
+        </div>
+        <div class="filters__group">
+          <label class="filters__label">比例復活</label>
+          <select class="filters__select" id="filter-hirei">
+            <option value="">すべて</option>
+            <option value="true">可能</option>
+            <option value="false">不可</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- 議員リスト -->
+    <section class="member-list" id="member-list">
+      <!-- JavaScriptで動的に生成 -->
+      <p>読み込み中...</p>
+    </section>
+
+    <!-- 出典 -->
+    <section class="sources">
+      <h4 class="sources__title">出典</h4>
+      <ul class="sources__list">
+        <li><a href="https://clearing-house.org/?page_id=6957" target="_blank" rel="noopener">情報公開クリアリングハウス - パーティー券裏金問題 国会議員別情報</a></li>
+        <li><a href="https://www.jiji.com/jc/tokushu?id=jimin_uragane_shugiin_2026&g=pol" target="_blank" rel="noopener">時事ドットコム - 裏金議員リスト</a></li>
+        <li><a href="https://www.tokyo-np.co.jp/article/464863" target="_blank" rel="noopener">東京新聞 - 自民、裏金議員43人を公認</a></li>
+      </ul>
+      <p class="sources__update">最終更新: 2026/01/30</p>
+    </section>
+
+  </main>
+
+  <!-- フッター -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__text">選挙判断ツール 2026</p>
+      <p class="footer__disclaimer">
+        情報は報道機関の記事を引用しています。<br>
+        最新情報は各出典元でご確認ください。
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/uragane.js"></script>
+</body>
+</html>

@@ -1,0 +1,646 @@
+/* ===========================================
+   選挙判断ツール 2026 - スタイルシート
+   スマホファースト設計
+   =========================================== */
+
+/* リセット & 基本設定 */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* カラー（日の丸イメージ - 白地に赤） */
+  --hinomaru-red: #bc002d;
+  --hinomaru-red-dark: #8b0000;
+  --hinomaru-red-light: #e63946;
+
+  --primary: #bc002d;
+  --primary-light: #e63946;
+  --secondary: #2d3748;
+  --accent: #bc002d;
+  --accent-hover: #8b0000;
+
+  /* 背景（白ベース） */
+  --bg-main: #fafafa;
+  --bg-white: #ffffff;
+  --bg-card: #ffffff;
+
+  /* テキスト */
+  --text-primary: #1a1a1a;
+  --text-secondary: #4a4a4a;
+  --text-muted: #6b6b6b;
+
+  /* 警告（裏金関連） */
+  --warning: #bc002d;
+  --warning-bg: #fff5f5;
+  --warning-border: #feb2b2;
+
+  /* 成功 */
+  --success: #2d6a4f;
+  --success-bg: #f0fff4;
+
+  /* ボーダー */
+  --border: #e2e8f0;
+  --border-dark: #cbd5e0;
+
+  /* シャドウ */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.06);
+
+  /* スペーシング */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+
+  /* フォント */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  --font-mono: "SF Mono", Monaco, "Cascadia Code", monospace;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-main);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ===========================================
+   ヘッダー
+   =========================================== */
+.header {
+  background: #ffffff;
+  color: var(--text-primary);
+  padding: var(--space-md) var(--space-lg);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-md);
+  border-bottom: 3px solid var(--hinomaru-red);
+}
+
+.header__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--hinomaru-red);
+}
+
+.header__nav {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.header__link {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 0.875rem;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.header__link:hover {
+  background: rgba(188,0,45,0.1);
+  color: var(--hinomaru-red);
+}
+
+.header__link--active {
+  background: var(--hinomaru-red);
+  color: white;
+}
+
+/* ===========================================
+   メインコンテンツ
+   =========================================== */
+.main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-lg);
+}
+
+/* ヒーローセクション */
+.hero {
+  text-align: center;
+  padding: var(--space-2xl) var(--space-md);
+  background: var(--bg-white);
+  border-radius: 12px;
+  margin-bottom: var(--space-xl);
+  box-shadow: var(--shadow);
+}
+
+/* 日本地図ロゴ */
+.hero__logo {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto var(--space-lg);
+}
+
+.hero__logo img {
+  width: 100%;
+  height: 100%;
+}
+
+.hero__title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: var(--space-sm);
+}
+
+.hero__subtitle {
+  color: var(--text-secondary);
+  margin-bottom: var(--space-xl);
+}
+
+/* カウントダウン */
+.countdown {
+  background: var(--hinomaru-red);
+  color: white;
+  padding: var(--space-lg);
+  border-radius: 8px;
+  margin-bottom: var(--space-xl);
+}
+
+.countdown__label {
+  font-size: 0.875rem;
+  margin-bottom: var(--space-xs);
+}
+
+.countdown__days {
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.countdown__text {
+  font-size: 0.875rem;
+  margin-top: var(--space-sm);
+}
+
+/* ===========================================
+   郵便番号検索
+   =========================================== */
+.search-box {
+  background: var(--bg-white);
+  padding: var(--space-xl);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  margin-bottom: var(--space-xl);
+}
+
+.search-box__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: var(--space-md);
+  text-align: center;
+}
+
+.search-box__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.search-box__input-group {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.search-box__input {
+  flex: 1;
+  padding: var(--space-md);
+  font-size: 1.25rem;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  text-align: center;
+  letter-spacing: 0.1em;
+}
+
+.search-box__input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.search-box__hyphen {
+  font-size: 1.5rem;
+  color: var(--text-muted);
+}
+
+.search-box__button {
+  background: var(--hinomaru-red);
+  color: white;
+  border: none;
+  padding: var(--space-md) var(--space-xl);
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.search-box__button:hover {
+  background: var(--hinomaru-red-dark);
+}
+
+.search-box__note {
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+/* ===========================================
+   クイックリンク
+   =========================================== */
+.quick-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+
+.quick-link {
+  background: var(--bg-white);
+  padding: var(--space-lg);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: block;
+}
+
+.quick-link:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.quick-link--warning {
+  border-left: 4px solid var(--hinomaru-red);
+}
+
+.quick-link--accent {
+  border-left: 4px solid var(--secondary);
+}
+
+.quick-link--success {
+  border-left: 4px solid var(--success);
+}
+
+.quick-link__icon {
+  font-size: 2rem;
+  margin-bottom: var(--space-sm);
+}
+
+.quick-link__title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: var(--space-xs);
+}
+
+.quick-link__desc {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+/* ===========================================
+   裏金議員リスト
+   =========================================== */
+.page-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: var(--space-md);
+}
+
+.page-subtitle {
+  color: var(--text-secondary);
+  margin-bottom: var(--space-xl);
+}
+
+/* フィルター */
+.filters {
+  background: var(--bg-white);
+  padding: var(--space-lg);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  margin-bottom: var(--space-xl);
+}
+
+.filters__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.filters__group {
+  flex: 1;
+  min-width: 150px;
+}
+
+.filters__label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: var(--space-xs);
+  text-transform: uppercase;
+}
+
+.filters__select {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  background: white;
+}
+
+/* 議員カード */
+.member-list {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.member-card {
+  background: var(--bg-white);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  border-left: 4px solid var(--warning);
+}
+
+.member-card__header {
+  padding: var(--space-lg);
+  border-bottom: 1px solid var(--border);
+}
+
+.member-card__name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: var(--space-xs);
+}
+
+.member-card__kana {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.member-card__body {
+  padding: var(--space-lg);
+}
+
+.member-card__info {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+}
+
+.member-card__item {
+  font-size: 0.875rem;
+}
+
+.member-card__label {
+  color: var(--text-muted);
+  display: block;
+  font-size: 0.75rem;
+  margin-bottom: 2px;
+}
+
+.member-card__value {
+  font-weight: 500;
+}
+
+.member-card__amount {
+  color: var(--warning);
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+.member-card__footer {
+  padding: var(--space-md) var(--space-lg);
+  background: var(--bg-main);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* バッジ */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.badge--elected {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.badge--lost {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.badge--running {
+  background: #ebf8ff;
+  color: #2b6cb0;
+}
+
+/* ===========================================
+   リンク集
+   =========================================== */
+.link-section {
+  margin-bottom: var(--space-xl);
+}
+
+.link-section__title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 2px solid var(--border);
+}
+
+.link-list {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.link-item {
+  background: var(--bg-white);
+  padding: var(--space-lg);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s;
+}
+
+.link-item:hover {
+  transform: translateX(4px);
+}
+
+.link-item__info {
+  flex: 1;
+}
+
+.link-item__name {
+  font-weight: 600;
+  margin-bottom: var(--space-xs);
+}
+
+.link-item__desc {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.link-item__feature {
+  font-size: 0.75rem;
+  color: var(--accent);
+  margin-top: var(--space-xs);
+}
+
+.link-item__arrow {
+  color: var(--text-muted);
+  font-size: 1.25rem;
+}
+
+/* ===========================================
+   フッター
+   =========================================== */
+.footer {
+  background: var(--hinomaru-red);
+  color: rgba(255,255,255,0.9);
+  padding: var(--space-xl) var(--space-lg);
+  margin-top: var(--space-2xl);
+}
+
+.footer__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.footer__text {
+  font-size: 0.875rem;
+  margin-bottom: var(--space-sm);
+}
+
+.footer__disclaimer {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.6);
+}
+
+/* ===========================================
+   出典セクション
+   =========================================== */
+.sources {
+  background: var(--bg-white);
+  padding: var(--space-lg);
+  border-radius: 8px;
+  margin-top: var(--space-xl);
+  border: 1px solid var(--border);
+}
+
+.sources__title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: var(--space-sm);
+}
+
+.sources__list {
+  list-style: none;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.sources__list li {
+  margin-bottom: var(--space-xs);
+}
+
+.sources__list a {
+  color: var(--accent);
+}
+
+.sources__update {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: var(--space-md);
+}
+
+/* ===========================================
+   レスポンシブ
+   =========================================== */
+@media (max-width: 640px) {
+  .header__nav {
+    gap: var(--space-sm);
+  }
+
+  .header__link {
+    font-size: 0.75rem;
+  }
+
+  .hero__title {
+    font-size: 1.5rem;
+  }
+
+  .countdown__days {
+    font-size: 2.5rem;
+  }
+
+  .search-box__input-group {
+    flex-direction: column;
+  }
+
+  .search-box__hyphen {
+    display: none;
+  }
+
+  .member-card__info {
+    grid-template-columns: 1fr;
+  }
+
+  .filters__row {
+    flex-direction: column;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero__title {
+    font-size: 2rem;
+  }
+
+  .search-box__form {
+    flex-direction: row;
+    max-width: 500px;
+  }
+
+  .search-box__input-group {
+    flex: 1;
+  }
+}

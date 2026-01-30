@@ -1,0 +1,97 @@
+{
+  "lastUpdated": "2026-01-30",
+  "categories": {
+    "search": {
+      "title": "候補者を探す",
+      "items": [
+        {
+          "name": "選挙ドットコム",
+          "url": "https://go2senkyo.com/shugiin/28030",
+          "description": "郵便番号から選挙区・候補者を検索",
+          "feature": "郵便番号検索"
+        },
+        {
+          "name": "NHK選挙データベース",
+          "url": "https://news.web.nhk.or.jp/senkyo/database/shugiin/",
+          "description": "候補者一覧、アンケート結果",
+          "feature": "候補者アンケート"
+        },
+        {
+          "name": "総務省 第51回衆院選",
+          "url": "https://www.soumu.go.jp/2026senkyo/",
+          "description": "公式情報、各都道府県選管へのリンク",
+          "feature": "公式情報"
+        }
+      ]
+    },
+    "votematch": {
+      "title": "政策マッチング（ボートマッチ）",
+      "items": [
+        {
+          "name": "NHKボートマッチ",
+          "url": "https://news.web.nhk.or.jp/senkyo/database/shugiin/2026/votematch/",
+          "description": "質問に答えて候補者との一致度を確認",
+          "feature": "候補者マッチング"
+        },
+        {
+          "name": "日経ボートマッチ",
+          "url": "https://vdata.nikkei.com/election/vote-match/",
+          "description": "政党との相性診断",
+          "feature": "政党マッチング"
+        },
+        {
+          "name": "JAPAN CHOICE",
+          "url": "https://japanchoice.jp/",
+          "description": "投票ナビ、政策比較、価値観診断",
+          "feature": "総合診断"
+        }
+      ]
+    },
+    "policy": {
+      "title": "政策を比較する",
+      "items": [
+        {
+          "name": "JAPAN CHOICE 政策比較",
+          "url": "https://japanchoice.jp/policy-comparison",
+          "description": "各党の政策を表で比較",
+          "feature": "政策比較表"
+        },
+        {
+          "name": "マニフェストスイッチ",
+          "url": "https://www.manifestojapan.com/",
+          "description": "候補者のマニフェストをオープンデータで公開",
+          "feature": "オープンデータ"
+        },
+        {
+          "name": "日経 各党公約一覧",
+          "url": "https://www.nikkei.com/special/election/manifesto",
+          "description": "各党の公約を分野別に整理",
+          "feature": "公約まとめ"
+        }
+      ]
+    },
+    "uragane": {
+      "title": "裏金問題を調べる",
+      "items": [
+        {
+          "name": "情報公開クリアリングハウス",
+          "url": "https://clearing-house.org/?page_id=6957",
+          "description": "裏金議員の詳細データ、金額、派閥",
+          "feature": "詳細データ"
+        },
+        {
+          "name": "時事ドットコム 裏金リスト",
+          "url": "https://www.jiji.com/jc/tokushu?id=jimin_uragane_shugiin_2026&g=pol",
+          "description": "裏金議員の選挙結果、当落情報",
+          "feature": "選挙結果"
+        },
+        {
+          "name": "Wikipedia 政治資金パーティー裏金問題",
+          "url": "https://ja.wikipedia.org/wiki/%E6%94%BF%E6%B2%BB%E8%B3%87%E9%87%91%E3%83%91%E3%83%BC%E3%83%86%E3%82%A3%E3%83%BC%E5%8F%8E%E5%85%A5%E3%81%AE%E8%A3%8F%E9%87%91%E5%95%8F%E9%A1%8C",
+          "description": "問題の経緯、背景のまとめ",
+          "feature": "経緯まとめ"
+        }
+      ]
+    }
+  }
+}

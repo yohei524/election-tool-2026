@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>選挙判断ツール 2026 | 衆議院選挙の判断材料</title>
+  <meta name="description" content="2026年2月8日の衆議院選挙に向けて、郵便番号から候補者を検索、裏金議員リスト、政策比較など、フラットな判断材料を提供します。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="header">
+    <div class="header__inner">
+      <h1 class="header__title">選挙判断ツール 2026</h1>
+      <nav class="header__nav">
+        <a href="index.html" class="header__link header__link--active">検索</a>
+        <a href="uragane.html" class="header__link">裏金</a>
+        <a href="policy.html" class="header__link">政策</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- メイン -->
+  <main class="main">
+
+    <!-- ヒーロー -->
+    <section class="hero">
+      <!-- 日本地図ロゴ -->
+      <div class="hero__logo">
+        <img src="img/japan-map.svg" alt="日本地図">
+      </div>
+      <h2 class="hero__title">あなたの選挙区の候補者を知ろう</h2>
+      <p class="hero__subtitle">フラットな判断材料で、自分で決める選挙を</p>
+
+      <!-- カウントダウン -->
+      <div class="countdown">
+        <div class="countdown__label">投票日まで</div>
+        <div class="countdown__days" id="countdown-days">--</div>
+        <div class="countdown__text">2026年2月8日（日）</div>
+      </div>
+    </section>
+
+    <!-- 郵便番号検索 -->
+    <section class="search-box">
+      <h3 class="search-box__title">郵便番号から候補者を検索</h3>
+      <form class="search-box__form" id="search-form">
+        <div class="search-box__input-group">
+          <input
+            type="text"
+            class="search-box__input"
+            id="postal1"
+            placeholder="123"
+            maxlength="3"
+            pattern="[0-9]*"
+            inputmode="numeric"
+          >
+          <span class="search-box__hyphen">-</span>
+          <input
+            type="text"
+            class="search-box__input"
+            id="postal2"
+            placeholder="4567"
+            maxlength="4"
+            pattern="[0-9]*"
+            inputmode="numeric"
+          >
+        </div>
+        <button type="submit" class="search-box__button">検索</button>
+      </form>
+      <p class="search-box__note">※選挙ドットコムの検索結果に移動します</p>
+    </section>
+
+    <!-- クイックリンク -->
+    <section class="quick-links">
+      <a href="uragane.html" class="quick-link quick-link--warning">
+        <div class="quick-link__icon">⚠️</div>
+        <h3 class="quick-link__title">裏金議員リスト</h3>
+        <p class="quick-link__desc">政治資金パーティー問題に関わった議員一覧。金額・派閥・選挙区で検索。</p>
+      </a>
+
+      <a href="policy.html" class="quick-link quick-link--accent">
+        <div class="quick-link__icon">📊</div>
+        <h3 class="quick-link__title">政策を比較する</h3>
+        <p class="quick-link__desc">ボートマッチ、各党公約比較など、外部サービスへのリンク集。</p>
+      </a>
+
+      <a href="https://go2senkyo.com/shugiin/28030" target="_blank" rel="noopener" class="quick-link quick-link--success">
+        <div class="quick-link__icon">🗳️</div>
+        <h3 class="quick-link__title">全候補者一覧</h3>
+        <p class="quick-link__desc">選挙ドットコムで全選挙区の候補者を確認。</p>
+      </a>
+    </section>
+
+    <!-- 注意事項 -->
+    <section class="sources">
+      <h4 class="sources__title">このサイトについて</h4>
+      <ul class="sources__list">
+        <li>特定の候補者・政党を推薦するものではありません</li>
+        <li>情報は報道機関の記事を引用しています</li>
+        <li>最新情報は各公式サイトでご確認ください</li>
+      </ul>
+      <p class="sources__update">最終更新: 2026/01/30</p>
+    </section>
+
+  </main>
+
+  <!-- フッター -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__text">選挙判断ツール 2026</p>
+      <p class="footer__disclaimer">
+        このサイトは有権者の判断材料を提供する目的で作成されています。<br>
+        特定の候補者・政党への投票を依頼するものではありません。
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>
