@@ -41,34 +41,21 @@
       </div>
     </section>
 
-    <!-- 郵便番号検索 -->
+    <!-- 選挙区検索 -->
     <section class="search-box">
-      <h3 class="search-box__title">郵便番号から候補者を検索</h3>
+      <h3 class="search-box__title">選挙区を選んで候補者を見る</h3>
       <form class="search-box__form" id="search-form">
-        <div class="search-box__input-group">
-          <input
-            type="text"
-            class="search-box__input"
-            id="postal1"
-            placeholder="123"
-            maxlength="3"
-            pattern="[0-9]*"
-            inputmode="numeric"
-          >
-          <span class="search-box__hyphen">-</span>
-          <input
-            type="text"
-            class="search-box__input"
-            id="postal2"
-            placeholder="4567"
-            maxlength="4"
-            pattern="[0-9]*"
-            inputmode="numeric"
-          >
+        <div class="search-box__select-group">
+          <select class="search-box__select" id="prefecture-select">
+            <option value="">都道府県を選択</option>
+          </select>
+          <select class="search-box__select" id="district-select" disabled>
+            <option value="">選挙区を選択</option>
+          </select>
         </div>
-        <button type="submit" class="search-box__button">検索</button>
+        <button type="submit" class="search-box__button" id="search-button" disabled>候補者を見る</button>
       </form>
-      <p class="search-box__note">※選挙ドットコムの検索結果に移動します</p>
+      <div id="candidates-result" class="candidates-result"></div>
     </section>
 
     <!-- クイックリンク -->

@@ -1,83 +1,178 @@
 /**
- * 選挙判断ツール 2026 - 郵便番号検索
+ * 選挙判断ツール 2026 - 選挙区検索
  */
 
+let districts = null;
+let uraganeData = null;
+
 /**
- * 郵便番号のバリデーション
+ * データ読み込み
  */
-function validatePostalCode(postal1, postal2) {
-  // 数字のみかチェック
-  if (!/^\d{3}$/.test(postal1)) {
-    return { valid: false, message: '郵便番号の上3桁を正しく入力してください' };
+async function loadData() {
+  try {
+    const [districtsRes, uraganeRes] = await Promise.all([
+      fetch('data/districts.json'),
+      fetch('data/uragane.json')
+    ]);
+    districts = await districtsRes.json();
+    uraganeData = await uraganeRes.json();
+  } catch (error) {
+    console.error('データ読み込みエラー:', error);
   }
-  if (!/^\d{4}$/.test(postal2)) {
-    return { valid: false, message: '郵便番号の下4桁を正しく入力してください' };
-  }
-  return { valid: true };
 }
 
 /**
- * 選挙ドットコムの検索URLを生成
+ * 都道府県セレクト初期化
  */
-function generateSearchUrl(postalCode) {
-  // 選挙ドットコムの郵便番号検索
-  // My選挙機能を利用
-  return `https://go2senkyo.com/shugiin/28030`;
+function initPrefectureSelect() {
+  const select = document.getElementById('prefecture-select');
+  if (!select || !districts) return;
+
+  districts.prefectures.forEach(pref => {
+    const option = document.createElement('option');
+    option.value = pref.code;
+    option.textContent = pref.name;
+    select.appendChild(option);
+  });
+
+  select.addEventListener('change', onPrefectureChange);
 }
 
 /**
- * 検索実行
+ * 都道府県変更時
  */
-function performSearch(postal1, postal2) {
-  const validation = validatePostalCode(postal1, postal2);
+function onPrefectureChange(e) {
+  const prefCode = parseInt(e.target.value);
+  const districtSelect = document.getElementById('district-select');
+  const searchButton = document.getElementById('search-button');
 
-  if (!validation.valid) {
-    alert(validation.message);
+  // 選挙区セレクトをリセット
+  districtSelect.innerHTML = '<option value="">選挙区を選択</option>';
+
+  if (!prefCode) {
+    districtSelect.disabled = true;
+    searchButton.disabled = true;
     return;
   }
 
-  const postalCode = postal1 + postal2;
-  const url = generateSearchUrl(postalCode);
+  const pref = districts.prefectures.find(p => p.code === prefCode);
+  if (!pref) return;
 
-  // 新しいタブで開く
-  window.open(url, '_blank', 'noopener,noreferrer');
+  // 選挙区オプションを追加
+  for (let i = 1; i <= pref.districts; i++) {
+    const option = document.createElement('option');
+    option.value = i;
+    option.textContent = `${pref.name.replace(/[都道府県]$/, '')}${i}区`;
+    districtSelect.appendChild(option);
+  }
+
+  districtSelect.disabled = false;
+  districtSelect.addEventListener('change', onDistrictChange);
 }
 
 /**
- * 入力フィールドの自動フォーカス移動
+ * 選挙区変更時
  */
-function setupAutoFocus() {
-  const postal1 = document.getElementById('postal1');
-  const postal2 = document.getElementById('postal2');
+function onDistrictChange(e) {
+  const searchButton = document.getElementById('search-button');
+  searchButton.disabled = !e.target.value;
+}
 
-  if (!postal1 || !postal2) return;
+/**
+ * 裏金議員を検索
+ */
+function findUragane(prefName, districtNum) {
+  if (!uraganeData || !uraganeData.members) return [];
 
-  // 3桁入力したら次のフィールドへ
-  postal1.addEventListener('input', function(e) {
-    // 数字以外を除去
-    this.value = this.value.replace(/\D/g, '');
+  // 都道府県名から「都道府県」を除去
+  const prefShort = prefName.replace(/[都道府県]$/, '');
 
-    if (this.value.length >= 3) {
-      postal2.focus();
-    }
-  });
+  // 検索パターン（例：「東京24区」「埼玉14区」）
+  const districtPattern = prefShort + districtNum + '区';
 
-  // 下4桁の入力制限
-  postal2.addEventListener('input', function(e) {
-    this.value = this.value.replace(/\D/g, '');
-  });
-
-  // Enterで検索
-  postal2.addEventListener('keypress', function(e) {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      document.getElementById('search-form').dispatchEvent(new Event('submit'));
-    }
+  return uraganeData.members.filter(member => {
+    if (!member.district) return false;
+    // 2026年に立候補する人のみ
+    if (member.status2026 !== '立候補') return false;
+    return member.district === districtPattern;
   });
 }
 
 /**
- * フォーム送信ハンドラ
+ * 政党のCSSクラスを取得
+ */
+function getPartyClass(party) {
+  const partyMap = {
+    '自民党': 'jiminto',
+    '自由民主党': 'jiminto',
+    '立憲民主党': 'rikken',
+    '日本維新の会': 'ishin',
+    '公明党': 'komei',
+    '日本共産党': 'kyosan',
+    '国民民主党': 'kokumin',
+    'れいわ新選組': 'reiwa',
+    '参政党': 'sanseitou',
+    '社会民主党': 'shakai',
+    '日本保守党': 'hoshu'
+  };
+
+  for (const [key, value] of Object.entries(partyMap)) {
+    if (party && party.includes(key)) return value;
+  }
+  return 'other';
+}
+
+/**
+ * 候補者表示
+ */
+function showCandidates(prefCode, districtNum) {
+  const resultDiv = document.getElementById('candidates-result');
+  const pref = districts.prefectures.find(p => p.code === prefCode);
+
+  if (!pref) return;
+
+  const districtName = pref.name.replace(/[都道府県]$/, '') + districtNum + '区';
+  const uraganeMembers = findUragane(pref.name, districtNum);
+
+  let html = `<h4 class="candidates-result__title">${pref.name} 第${districtNum}区</h4>`;
+
+  if (uraganeMembers && uraganeMembers.length > 0) {
+    html += '<p style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: var(--space-md);">この選挙区の注目候補者：</p>';
+
+    uraganeMembers.forEach(member => {
+      const partyClass = getPartyClass(member.party);
+      html += `
+        <div class="candidate-card candidate-card--uragane">
+          <div class="candidate-card__party candidate-card__party--${partyClass}">${member.party || '無所属'}</div>
+          <div class="candidate-card__info">
+            <div class="candidate-card__name">${member.name}</div>
+            <div class="candidate-card__meta">${member.faction || ''}</div>
+          </div>
+          <div class="candidate-card__warning">
+            <span>⚠️</span>
+            <span>裏金 ${member.amountDisplay || member.amount}</span>
+          </div>
+        </div>
+      `;
+    });
+  } else {
+    html += '<p style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: var(--space-md);">この選挙区に裏金議員データはありません</p>';
+  }
+
+  // 選挙ドットコムへのリンク
+  html += `
+    <div class="candidates-result__external">
+      <a href="https://go2senkyo.com/shugiin/28030/prefecture/${prefCode}" target="_blank" rel="noopener">
+        → 選挙ドットコムで全候補者を見る
+      </a>
+    </div>
+  `;
+
+  resultDiv.innerHTML = html;
+}
+
+/**
+ * フォーム送信
  */
 function setupFormHandler() {
   const form = document.getElementById('search-form');
@@ -86,17 +181,20 @@ function setupFormHandler() {
   form.addEventListener('submit', function(e) {
     e.preventDefault();
 
-    const postal1 = document.getElementById('postal1').value;
-    const postal2 = document.getElementById('postal2').value;
+    const prefCode = parseInt(document.getElementById('prefecture-select').value);
+    const districtNum = parseInt(document.getElementById('district-select').value);
 
-    performSearch(postal1, postal2);
+    if (!prefCode || !districtNum) return;
+
+    showCandidates(prefCode, districtNum);
   });
 }
 
 /**
  * 初期化
  */
-document.addEventListener('DOMContentLoaded', function() {
-  setupAutoFocus();
+document.addEventListener('DOMContentLoaded', async function() {
+  await loadData();
+  initPrefectureSelect();
   setupFormHandler();
 });

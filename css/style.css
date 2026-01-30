@@ -197,7 +197,7 @@ body {
 }
 
 /* ===========================================
-   郵便番号検索
+   選挙区検索
    =========================================== */
 .search-box {
   background: var(--bg-white);
@@ -218,33 +218,38 @@ body {
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
-  max-width: 400px;
+  max-width: 500px;
   margin: 0 auto;
 }
 
-.search-box__input-group {
+.search-box__select-group {
   display: flex;
-  gap: var(--space-sm);
-  align-items: center;
+  gap: var(--space-md);
 }
 
-.search-box__input {
+.search-box__select {
   flex: 1;
   padding: var(--space-md);
-  font-size: 1.25rem;
+  font-size: 1rem;
   border: 2px solid var(--border);
   border-radius: 8px;
-  text-align: center;
-  letter-spacing: 0.1em;
+  background: white;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b6b6b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
 }
 
-.search-box__input:focus {
+.search-box__select:focus {
   outline: none;
   border-color: var(--accent);
 }
 
-.search-box__hyphen {
-  font-size: 1.5rem;
+.search-box__select:disabled {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
   color: var(--text-muted);
 }
 
@@ -257,17 +262,116 @@ body {
   font-weight: 600;
   border-radius: 8px;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background 0.2s, opacity 0.2s;
 }
 
-.search-box__button:hover {
+.search-box__button:hover:not(:disabled) {
   background: var(--hinomaru-red-dark);
 }
 
-.search-box__note {
+.search-box__button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 候補者結果表示 */
+.candidates-result {
+  margin-top: var(--space-lg);
+}
+
+.candidates-result__title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 2px solid var(--hinomaru-red);
+}
+
+.candidate-card {
+  background: var(--bg-main);
+  border-radius: 8px;
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  transition: transform 0.2s;
+}
+
+.candidate-card:hover {
+  transform: translateX(4px);
+}
+
+.candidate-card--uragane {
+  border-left: 4px solid var(--hinomaru-red);
+  background: var(--warning-bg);
+}
+
+.candidate-card__party {
+  min-width: 80px;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
   text-align: center;
-  font-size: 0.875rem;
+  color: white;
+}
+
+.candidate-card__party--jiminto { background: #c41e3a; }
+.candidate-card__party--rikken { background: #003366; }
+.candidate-card__party--ishin { background: #00a651; }
+.candidate-card__party--komei { background: #f39800; }
+.candidate-card__party--kyosan { background: #bf0a30; }
+.candidate-card__party--kokumin { background: #003399; }
+.candidate-card__party--reiwa { background: #ed6d00; }
+.candidate-card__party--sanseitou { background: #006400; }
+.candidate-card__party--shakai { background: #ed1c24; }
+.candidate-card__party--hoshu { background: #1e3a5f; }
+.candidate-card__party--other { background: #666666; }
+
+.candidate-card__info {
+  flex: 1;
+}
+
+.candidate-card__name {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.candidate-card__meta {
+  font-size: 0.75rem;
   color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.candidate-card__warning {
+  color: var(--hinomaru-red);
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.candidate-card__link {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 1.25rem;
+}
+
+.candidates-result__external {
+  margin-top: var(--space-md);
+  text-align: center;
+}
+
+.candidates-result__external a {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.875rem;
+}
+
+.candidates-result__external a:hover {
+  text-decoration: underline;
 }
 
 /* ===========================================
@@ -613,12 +717,24 @@ body {
     font-size: 2.5rem;
   }
 
-  .search-box__input-group {
+  .search-box__select-group {
     flex-direction: column;
   }
 
-  .search-box__hyphen {
-    display: none;
+  .candidate-card {
+    flex-wrap: wrap;
+  }
+
+  .candidate-card__party {
+    min-width: 60px;
+    font-size: 0.65rem;
+  }
+
+  .candidate-card__warning {
+    width: 100%;
+    margin-top: var(--space-sm);
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--border);
   }
 
   .member-card__info {
@@ -636,11 +752,6 @@ body {
   }
 
   .search-box__form {
-    flex-direction: row;
-    max-width: 500px;
-  }
-
-  .search-box__input-group {
-    flex: 1;
+    max-width: 600px;
   }
 }
